@@ -1,0 +1,18 @@
+# Se genera solo
+node_modules/
+web/
+
+# Mío: no va a GitHub
+fotos/FOTOS A ELEGIR/
+NOTAS.md
+PLAN.md
+TAREAS.md
+
+# De este ordenador
+.claude/settings.local.json
+.claude/worktrees/
+.playwright-mcp/
+
+.env*
+.DS_Store
+Thumbs.db

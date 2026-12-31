@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" data-tema="beige">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nombre}}</title>
+{{compartir}}
+{{inicio}}<script src="app.js" defer></script>
+</head>
+<body>
+<div class="columna">
+  <header>
+    {{botones}}    {{fotoPrincipal}}
+    <h1>{{nombre}}</h1>
+    <p class="frase">{{frase}}</p>
+    <nav aria-label="Enlaces" data-en-aria-label="Links">
+      <ul class="enlaces">{{enlaces}}</ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="directo" aria-label="En directo" data-en-aria-label="Live">
+      <div class="musica"></div>
+      <div class="gadget"></div>
+    </section>
+
+    <section class="fila" aria-labelledby="t-ahora">
+      <h2 id="t-ahora"><span class="es">Ahora</span><span class="en">Now</span></h2>
+      <div>
+        <p>{{ahora}}</p>
+        {{reto}}
+      </div>
+    </section>
+
+    <section class="fila" aria-labelledby="t-trabajo">
+      <h2 id="t-trabajo"><span class="es">Trabajo</span><span class="en">Work</span></h2>
+      <ul class="trabajo">{{trabajo}}</ul>
+    </section>
+
+    <section class="fila ancha" aria-labelledby="t-proyectos">
+      <h2 id="t-proyectos"><span class="es">Algunos proyectos</span><span class="en">Some projects</span></h2>
+      <div>
+        <ul class="proyectos">{{proyectos}}</ul>
+        {{github}}
+      </div>
+    </section>
+
+    <section class="fila" aria-labelledby="t-estudios">
+      <h2 id="t-estudios"><span class="es">Estudios</span><span class="en">Education</span></h2>
+      <ul class="trabajo">{{estudios}}</ul>
+    </section>
+
+    <section class="fila" aria-labelledby="t-fotos">
+      <h2 id="t-fotos"><span class="es">Fotos</span><span class="en">Photos</span></h2>
+      <div class="tandas">{{fotos}}</div>
+      <script>
+      // Una tanda por visita. Va aquí para que no se vea el cambio.
+      (function () {
+        var tandas = document.querySelectorAll('.fotos'), n = 0;
+        try {
+          n = (Number(localStorage.getItem('tanda')) || 0) % tandas.length;
+          localStorage.setItem('tanda', (n + 1) % tandas.length);
+        } catch (e) {}
+        tandas.forEach(function (t, i) { t.hidden = i !== n; });
+      })();
+      </script>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://open-meteo.com/"><span class="es">Datos del tiempo de Open-Meteo.com</span><span class="en">Weather data by Open-Meteo.com</span></a>
+    <a href="creditos.html"><span class="es">Créditos</span><span class="en">Credits</span></a>
+  </footer>
+</div>
+
+<dialog class="visor" aria-label="Foto en grande" data-en-aria-label="Photo viewer">
+  <button class="cerrar" type="button" aria-label="Cerrar" data-en-aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="anterior" type="button" aria-label="Foto anterior" data-en-aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <figure class="polaroid">
+    <img alt="">
+    <figcaption><p class="pie-grande"></p></figcaption>
+  </figure>
+  <p class="solo-voz" aria-live="polite"></p>
+  <button class="siguiente" type="button" aria-label="Foto siguiente" data-en-aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+</dialog>
+</body>
+</html>

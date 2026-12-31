@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-tema="beige">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos · {{nombre}}</title>
+<meta name="description" content="De dónde sale cada cosa de esta web.">
+{{inicio}}<script src="creditos.js" defer></script>
+</head>
+<body>
+<div class="columna">
+  <header>
+    {{botones}}
+    <a class="volver" href="./"><span class="es">Volver</span><span class="en">Back</span></a>
+    <h1><span class="es">Créditos</span><span class="en">Credits</span></h1>
+    <p class="frase"><span class="es">Esta web la he hecho con ayuda de estas personas y proyectos.</span><span class="en">I built this site with a little help from these people and projects.</span></p>
+  </header>
+
+  <main>
+    <section class="fila" aria-labelledby="c-diseno">
+      <h2 id="c-diseno"><span class="es">Diseño</span><span class="en">Design</span></h2>
+      <ul class="creditos">
+        <li><a href="https://github.com/midudev/minimalist-portfolio-json">minimalist-portfolio-json</a><p><span class="es">De midudev. Inspiración del diseño: una sola columna, líneas finas y mucho aire. Basado en el <a href="https://github.com/BartoszJarocki/cv">CV de Bartosz Jarocki</a>.</span><span class="en">By midudev. Design inspiration: a single column, thin rules and plenty of space. Based on <a href="https://github.com/BartoszJarocki/cv">Bartosz Jarocki’s CV</a>.</span> <small>MIT</small></p></li>
+        <li><a href="https://github.com/feathericons/feather">Feather</a><p><span class="es">De Cole Bemis. Iconos SVG de sol y luna para el botón de modo claro y oscuro.</span><span class="en">By Cole Bemis. SVG sun and moon icons for the light and dark mode button.</span> <small>MIT</small></p></li>
+        <li><a href="https://github.com/vuejs/vitepress/pull/2347">HooRay</a><p><span class="es">La transición en círculo al cambiar de tema, con la View Transitions API y clip-path.</span><span class="en">The circular transition between themes, using the View Transitions API and clip-path.</span></p></li>
+        <li><a href="https://github.com/prantlf/web-clocks">web-clocks</a><p><span class="es">De Ferdinand Prantl. Inspiración para el reloj de agujas.</span><span class="en">By Ferdinand Prantl. Inspiration for the analogue clock.</span> <small>MIT</small></p></li>
+        <li><a href="https://github.com/basmilius/meteocons">Meteocons</a><p><span class="es">De Bas Milius. Inspiración para los dibujos animados del tiempo.</span><span class="en">By Bas Milius. Inspiration for the animated weather drawings.</span> <small>MIT</small></p></li>
+        <li><a href="https://github.com/schibsted/schibsted-grotesk">Schibsted Grotesk</a><p><span class="es">De Schibsted. Tipografía variable de toda la web, servida desde aquí y no desde Google Fonts.</span><span class="en">By Schibsted. The variable typeface used across the site, self-hosted rather than loaded from Google Fonts.</span> <small>OFL 1.1</small></p></li>
+      </ul>
+    </section>
+
+    <section class="fila" aria-labelledby="c-datos">
+      <h2 id="c-datos"><span class="es">Datos en directo</span><span class="en">Live data</span></h2>
+      <ul class="creditos">
+        <li><a href="https://github.com/Phineas/lanyard">Lanyard</a><p><span class="es">De Phineas. La canción que escucho en Spotify, en tiempo real: la lee de mi estado de Discord y llega por WebSocket.</span><span class="en">By Phineas. The song I’m playing on Spotify, in real time: read from my Discord status and sent over WebSocket.</span></p></li>
+        <li><a href="https://open-meteo.com/">Open-Meteo</a><p><span class="es">Temperatura y estado del cielo en {{ciudad}}, sacados de su API pública de previsión.</span><span class="en">Temperature and sky conditions in {{ciudad}}, from their public forecast API.</span> <small><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></p></li>
+        <li><a href="https://www.chess.com/news/view/published-data-api">Chess.com</a><p><span class="es">Mi puntuación en partidas rápidas, sacada de la API pública de Chess.com.</span><span class="en">My rapid rating, from the Chess.com public API.</span></p></li>
+        <li><a href="https://docs.github.com/rest">GitHub</a><p><span class="es">Número de proyectos personales, sacado de la API pública de GitHub.</span><span class="en">Number of personal projects, from the GitHub public API.</span></p></li>
+      </ul>
+    </section>
+
+    <section class="fila" aria-labelledby="c-codigo">
+      <h2 id="c-codigo"><span class="es">Código</span><span class="en">Code</span></h2>
+      <ul class="creditos">
+        <li><a href="https://github.com/mourner/suncalc">SunCalc</a><p><span class="es">De Volodymyr Agafonkin. Calcula la posición del sol en {{ciudad}} para saber si es de día o de noche.</span><span class="en">By Volodymyr Agafonkin. Works out the sun’s position in {{ciudad}} to tell day from night.</span> <small>BSD</small></p></li>
+        <li><a href="https://github.com/evanw/esbuild">esbuild</a><p><span class="es">De Evan Wallace. Empaqueta y minifica el JavaScript y el CSS de la web.</span><span class="en">By Evan Wallace. Bundles and minifies the site’s JavaScript and CSS.</span> <small>MIT</small></p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><a href="LICENCIAS.txt"><span class="es">Ver las licencias completas</span><span class="en">Read the full licences</span></a></footer>
+</div>
+</body>
+</html>

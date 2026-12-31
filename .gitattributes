@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.ico binary
+# Son de otros: no cuentan en los lenguajes del repo
+.claude/skills/** linguist-vendored
+.claude/agents/** linguist-vendored

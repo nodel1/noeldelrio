@@ -1,0 +1,63 @@
+.gadget {
+  --c-sol: #B9770E;
+  --c-agua: #3A74A0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+}
+:root[data-tema='oscuro'] .gadget { --c-sol: #F0BE5A; --c-agua: #8DBFE6; }
+
+.gadget svg { flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.esfera { width: 56px; height: 56px; }
+.esfera .borde { stroke: var(--suave); stroke-width: 1.5; }
+.esfera .marcas { stroke: var(--suave); stroke-width: 1.5; }
+.esfera .horas { stroke-width: 3; }
+.esfera .minutos { stroke-width: 2; }
+.esfera .centro { fill: var(--acento); stroke: none; }
+
+.tiempo { width: 48px; height: 48px; stroke-width: 2; }
+.sin-tiempo .tiempo { display: none; }
+.datos { line-height: 1.4; min-width: 0; }
+.detalle { color: var(--suave); }
+
+/* La nube va rellena del color de fondo para tapar lo que tiene detrás */
+.nube { fill: var(--fondo); }
+.sol-a { stroke: var(--c-sol); }
+.disco { fill: color-mix(in srgb, var(--c-sol) 25%, var(--fondo)); }
+.luna-a { fill: color-mix(in srgb, var(--c-sol) 20%, var(--fondo)); stroke: var(--c-sol); }
+.estrellas { fill: var(--c-sol); stroke: none; }
+.gotas { stroke: var(--c-agua); }
+.copos { fill: var(--c-agua); stroke: none; }
+.bruma { stroke: var(--suave); }
+.rayo { stroke: var(--c-sol); }
+
+/* Con menos movimiento, los dibujos se quedan quietos y se entienden igual */
+@media (prefers-reduced-motion: no-preference) {
+  .rayos { transform-origin: 24px 24px; animation: gira 24s linear infinite; }
+  .disco { transform-origin: 24px 24px; animation: late 4s ease-in-out infinite alternate; }
+  .luna-a { transform-origin: 24px 24px; animation: mece 5s ease-in-out infinite alternate; }
+  .estrellas circle { animation: brilla 2.4s ease-in-out infinite alternate; }
+  .estrellas circle:nth-child(2) { animation-delay: -1s; }
+  .estrellas circle:nth-child(3) { animation-delay: -1.8s; }
+  .flota { animation: flota 4s ease-in-out infinite alternate; }
+  .flota.lenta { animation-duration: 6.5s; animation-direction: alternate-reverse; }
+  .bruma path { animation: flota 3.5s ease-in-out infinite alternate; }
+  .bruma path + path { animation-direction: alternate-reverse; }
+  .gotas path { animation: gota 1.1s linear infinite; }
+  .gotas path:nth-child(2) { animation-delay: -.4s; }
+  .gotas path:nth-child(3) { animation-delay: -.75s; }
+  .copos circle { animation: copo 2.8s linear infinite; }
+  .copos circle:nth-child(2) { animation-delay: -1s; }
+  .copos circle:nth-child(3) { animation-delay: -1.9s; }
+  .rayo { animation: destello 5s infinite; }
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes late { to { transform: scale(1.08); } }
+@keyframes mece { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes brilla { from { opacity: .25; } to { opacity: 1; } }
+@keyframes flota { from { transform: translateX(-1.5px); } to { transform: translateX(1.5px); } }
+@keyframes gota { 0% { transform: translate(1.3px, -4px); opacity: 0; } 30%, 65% { opacity: 1; } 100% { transform: translate(-1.3px, 4px); opacity: 0; } }
+@keyframes copo { 0% { transform: translate(-1px, -5px); opacity: 0; } 30%, 70% { opacity: 1; } 50% { transform: translate(1.5px, 0); } 100% { transform: translate(-1px, 6px); opacity: 0; } }
+/* Un aviso suave cada 5 s, sin parpadeos rápidos */
+@keyframes destello { 0%, 60%, 100% { opacity: .45; } 70%, 85% { opacity: 1; } }

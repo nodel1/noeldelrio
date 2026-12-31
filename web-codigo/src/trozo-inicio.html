@@ -1,0 +1,19 @@
+<meta name="theme-color" content="#F1E7D6">
+<script>
+// Va aquí, antes de los estilos, para que no haya destello al cargar.
+(function () {
+  var tema;
+  try { tema = localStorage.getItem('tema'); } catch (e) {}
+  if (tema !== 'beige' && tema !== 'oscuro') {
+    tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'beige';
+  }
+  document.documentElement.dataset.tema = tema;
+  if (tema === 'oscuro') document.querySelector('meta[name="theme-color"]').content = '#1C1A17';
+  try { if (localStorage.getItem('idioma') === 'en') document.documentElement.lang = 'en'; } catch (e) {}
+})();
+</script>
+<link rel="preload" href="schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="estilos.css">

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["web-codigo/node_modules/esbuild/bin/esbuild", "--servedir=web", "--serve=127.0.0.1:4173"],
+      "port": 4173
+    }
+  ]
+}

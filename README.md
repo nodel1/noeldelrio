@@ -1,68 +1,68 @@
 # noeldelrio.pages.dev
 
-Mi web personal: quién soy, en qué ando y qué estoy escuchando ahora mismo. En español e inglés, hecha con HTML, CSS y JavaScript, sin framework.
-
-[Ver la web](https://noeldelrio.pages.dev)
+Web personal de Noel Del Río ([noeldelrio.pages.dev](https://noeldelrio.pages.dev)): una web estática en español e inglés, publicada en Cloudflare Pages, que se conecta a Lanyard (Spotify), Open-Meteo, Chess.com y GitHub. Enseña lo que estoy escuchando en directo, la hora y el tiempo de mi ciudad, mis proyectos y dos tandas de fotos que se alternan en cada visita.
 
 ![Noel Del Río, desarrollador full-stack](web-codigo/src/publico/compartir.png)
 
-## Cómo funciona
+## Comandos
 
-### Lo que suena en Spotify
+Dentro de `web-codigo/`:
 
-No uso la API de Spotify, porque pide claves secretas y un servidor. Discord ya sabe qué escucho, y [Lanyard](https://github.com/Phineas/lanyard) lo comparte por WebSocket. La canción cambia sola, sin recargar la página, y la barra marca el minuto real. Si no suena nada, los cascos se duermen.
+- **Instalar:** `npm ci`
+- **Generar la web:** `npm run build` (deja el resultado en `web/`)
+- **Verla en local:** `npm run ver` (http://127.0.0.1:4173)
 
-Para usarlo con tu cuenta:
+El gestor de paquetes es **npm** (`package-lock.json`). Hace falta Node >= 22.
 
-1. Conecta Spotify a Discord y activa que se vea en tu estado.
-2. Entra en el [servidor de Lanyard](https://discord.gg/lanyard).
-3. Copia tu ID de Discord en `discordId`, en `config.js`.
+## Arquitectura
 
-Con esto, Lanyard hace público tu estado de Discord.
+- **Base:** HTML, CSS y JavaScript en módulos, sin framework
+- **Generador:** `web-codigo/build.mjs` rellena las plantillas con los datos de `config.js`, empaqueta con esbuild y recorta las miniaturas con sharp. También crea `_headers`, `sitemap.xml` y `robots.txt`
+- **Páginas:** `index.html`, `creditos.html` y `404.html`, en `web-codigo/src/`. Lo que comparten está en `trozo-*.html`
+- **Módulos:** uno por función, en `web-codigo/src/`: `musica.js`, `gadget.js`, `ajedrez.js`, `github.js`, `fotos.js`, `tema.js`, `idioma.js` y `correo.js`. `app.js` los arranca
+- **Contenido:** `fotos/` (WebP) y `cv/` (un PDF por idioma)
+- **Salida:** `web/`, que se borra y se rehace en cada build. No está en el repo
 
-### El reloj y el tiempo
+## Servicios
 
-La hora es siempre la de mi ciudad, entres desde donde entres. La temperatura y el cielo vienen de [Open-Meteo](https://open-meteo.com), y [SunCalc](https://github.com/mourner/suncalc) calcula si es de día o de noche. Los dibujos son SVG animados con CSS. Para otra ciudad, cambia `ciudad` en `config.js`.
+| Servicio | Para qué | Módulo |
+|---|---|---|
+| [Lanyard](https://github.com/Phineas/lanyard) | La canción de Spotify en directo, a través de Discord y por WebSocket | `musica.js` |
+| [Open-Meteo](https://open-meteo.com) | La temperatura y el estado del cielo | `gadget.js` |
+| [Chess.com](https://www.chess.com/news/view/published-data-api) | Mi puntuación de ajedrez | `ajedrez.js` |
+| [GitHub](https://docs.github.com/rest) | El número de proyectos públicos | `github.js` |
 
-### Ajedrez y GitHub
+[SunCalc](https://github.com/mourner/suncalc) calcula en el navegador si es de día o de noche. Si un servicio falla, el resto de la página sigue igual.
 
-La puntuación y el número de proyectos salen de las API públicas de Chess.com y GitHub. Si una falla, la página sigue entera y sin errores.
+## Configuración
 
-## Verla en tu ordenador
+Todo está en `web-codigo/src/config.js`:
 
-Hace falta Node 22 o superior.
+- **Textos:** `nombre`, `frase`, `ahora`, `trabajo`, `proyectos`, `estudios`
+- **Enlaces:** `github`, `linkedin`, `instagram`, `email` (en base64), `cv`
+- **Fotos:** `fotoPrincipal`, `tandas`
+- **Servicios:** `discordId`, `ciudad`, `ajedrez`
+- **Buscadores y enlaces compartidos:** `direccion`, `buscadores`, `compartir`
 
-```
-cd web-codigo
-npm install
-npm run build
-npm run ver
-```
+Para que salga tu música, conecta Spotify a Discord, entra en el [servidor de Lanyard](https://discord.gg/lanyard) y pon tu ID en `discordId`. Lanyard hace público tu estado de Discord.
 
-Después, abre http://127.0.0.1:4173.
+## Convenciones
 
-## Carpetas
+- **Idiomas:** cada texto va en español e inglés, con `{ es, en }` en `config.js` o `<span class="es">` y `<span class="en">` en el HTML
+- **HTML:** sin `style="..."` ni `onclick="..."`
+- **Datos de fuera:** el texto se escribe con `textContent`, nunca con `innerHTML`, y los números se validan antes de usarlos
+- **Animaciones:** respetan `prefers-reduced-motion`
+- **Commits:** en español
 
-| Ruta | Qué es |
-|---|---|
-| `web-codigo/src/config.js` | Los textos, enlaces y fotos, en un solo sitio |
-| `web-codigo/src/` | Páginas, estilos y código |
-| `web-codigo/build.mjs` | Genera la carpeta `web/` |
-| `cv/` | El CV en español e inglés |
-| `fotos/` | Las fotos que salen, sin ubicación |
-| `web/` | El resultado, lo que se publica. No está en el repo |
+## Publicación
 
-## Publicarla
+Cada `push` a `main` se publica solo en Cloudflare Pages:
 
-Cloudflare Pages genera y publica la web con cada cambio en `main`.
-
-| Ajuste | Valor |
-|---|---|
-| Build command | `cd web-codigo && npm ci && npm run build` |
-| Build output | `web` |
+- **Build command:** `cd web-codigo && npm ci && npm run build`
+- **Build output:** `web`
 
 ## Créditos y licencia
 
-El código es [MIT](LICENSE). **Las fotos, los textos y el CV no**: son míos, con todos los derechos reservados, y no se pueden reutilizar. Está explicado en [LICENCIA-CONTENIDO.md](LICENCIA-CONTENIDO.md).
-
-Las librerías, los servicios y los agentes con los que revisé el código están en [CREDITOS.md](CREDITOS.md), cada uno con su licencia.
+- **Código:** [MIT](LICENSE)
+- **Fotos, textos y CV:** todos los derechos reservados, no se pueden reutilizar ([LICENCIA-CONTENIDO.md](LICENCIA-CONTENIDO.md))
+- **Librerías, servicios y agentes:** en [CREDITOS.md](CREDITOS.md), cada uno con su licencia

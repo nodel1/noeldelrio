@@ -6,11 +6,12 @@ Web personal de Noel, minimalista, en español e inglés. HTML, CSS y JavaScript
 
 - `TAREAS.md`: qué falta. Es la única lista de pendientes; márcala al terminar algo.
 - `PLAN.md`: cómo es cada parte y por qué. `NOTAS.md`: decisiones antiguas.
-- Estos tres solo están en el ordenador de Noel, no en GitHub.
+- `GUIA.md`: cómo publicarla, bajarla y mantenerla.
+- Estos cuatro solo están en el ordenador de Noel, no en GitHub.
 
 ## Reglas
 
-1. No publicar, subir a GitHub ni hacer `push` sin que Noel lo diga.
+1. No publicar, subir a GitHub ni hacer `push` sin que Noel lo diga. Cada `push` a `main` se publica solo en https://noeldelrio.pages.dev.
 2. No copiar código de rodrigotome.es: es GPL-3.0. Solo inspira.
 3. No inventar datos suyos. Si falta algo, dejar un hueco evidente.
 4. No añadir secciones ni efectos sin proponerlos antes. Tampoco cambiar aspecto o textos sin preguntar.

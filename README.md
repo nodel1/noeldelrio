@@ -40,7 +40,7 @@ Después, abre http://127.0.0.1:4173.
 
 ## Publicarla
 
-En Cloudflare Pages, arrastrando la carpeta `web/`. El archivo `_headers` lleva las cabeceras de seguridad. Si se añade otro servicio, hay que permitirlo en `build.mjs`.
+En Cloudflare Pages, conectado a este repo: cada cambio en `main` se publica solo. El archivo `_headers` lleva las cabeceras de seguridad. Si se añade otro servicio, hay que permitirlo en `build.mjs`.
 
 ## Agentes y skills
 

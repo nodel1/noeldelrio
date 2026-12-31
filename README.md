@@ -28,10 +28,6 @@ La hora es siempre la de mi ciudad, entres desde donde entres. La temperatura y 
 
 La puntuación y el número de proyectos salen de las API públicas de Chess.com y GitHub. Si una falla, la página sigue entera y sin errores.
 
-### Privacidad y seguridad
-
-Sin cookies ni claves secretas. El navegador solo puede conectarse a los servicios de la lista `permisos`, en `build.mjs`.
-
 ## Verla en tu ordenador
 
 Hace falta Node 22 o superior.

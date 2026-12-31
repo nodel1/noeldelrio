@@ -17,6 +17,14 @@ export default {
   // que salga la imagen al mandar el enlace.
   direccion: 'https://noeldelrio.pages.dev',
 
+  // Lo que sale en Google y en la pestaña del navegador.
+  buscadores: {
+    nombre: 'Noel Del Río González',
+    titulo: 'Noel Del Río González · Desarrollador full-stack',
+    texto: 'Web personal de Noel Del Río González, desarrollador full-stack. Proyectos, estudios y fotos.',
+    trabajo: 'Desarrollador full-stack',
+  },
+
   // Lo que se lee al mandar el enlace.
   compartir: {
     titulo: 'Noel Del Río · Desarrollador full-stack',

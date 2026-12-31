@@ -44,7 +44,7 @@ const trozo = (nombre) => fs.readFileSync(path.join(aqui, 'src', nombre), 'utf8'
 
 // Para WhatsApp, LinkedIn y demás. La imagen necesita la dirección completa.
 const compartir = [
-  `<meta name="description" content="${texto(config.compartir.texto)}">`,
+  `<meta name="description" content="${texto(config.buscadores.texto)}">`,
   '<meta property="og:type" content="website">',
   '<meta property="og:locale" content="es_ES">',
   `<meta property="og:title" content="${texto(config.compartir.titulo)}">`,
@@ -59,6 +59,21 @@ const compartir = [
     '<meta name="twitter:card" content="summary_large_image">',
   ] : []),
 ].join('\n');
+
+// Le dice a Google que esta web y mis perfiles son de la misma persona.
+// Son datos, no código: la política de seguridad no los bloquea.
+const persona = `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: config.buscadores.nombre,
+  alternateName: config.nombre,
+  jobTitle: config.buscadores.trabajo,
+  ...(config.direccion && {
+    url: `${config.direccion}/`,
+    ...(config.fotoPrincipal && { image: `${config.direccion}/fotos/${config.fotoPrincipal}` }),
+  }),
+  sameAs: [config.github, config.linkedin, config.instagram].filter(Boolean),
+}).replaceAll('<', '\\u003c')}</script>`;
 
 // La foto entera solo se baja al abrirla: en la cuadrícula va una miniatura
 // cuadrada, recortada por donde diga su encuadre (como object-position).
@@ -81,6 +96,8 @@ const tandas = await Promise.all(config.tandas.map((tanda) => Promise.all(tanda.
 
 const partes = {
   compartir,
+  persona,
+  titulo: texto(config.buscadores.titulo),
   inicio: trozo('trozo-inicio.html'),
   botones: trozo('trozo-botones.html'),
   ciudad: texto(config.ciudad.nombre),
@@ -166,6 +183,13 @@ fs.writeFileSync(path.join(salida, '_headers'), `/*
 /*.woff2
   Cache-Control: public, max-age=31536000, immutable
 `);
+
+// Para que los buscadores encuentren las páginas. Cloudflare les quita el .html.
+if (config.direccion) {
+  const paginas = ['/', '/creditos'].map((p) => `<url><loc>${texto(config.direccion + p)}</loc></url>`).join('');
+  fs.writeFileSync(path.join(salida, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paginas}</urlset>\n`);
+  fs.writeFileSync(path.join(salida, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${config.direccion}/sitemap.xml\n`);
+}
 
 // El icono y la imagen para compartir.
 fs.cpSync(path.join(aqui, 'src/publico'), salida, { recursive: true });

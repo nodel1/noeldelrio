@@ -22,7 +22,7 @@ Con esto, Lanyard hace público tu estado de Discord.
 
 ### El reloj y el tiempo
 
-La hora es siempre la de Logroño, entres desde donde entres. La temperatura y el cielo vienen de [Open-Meteo](https://open-meteo.com), y [SunCalc](https://github.com/mourner/suncalc) calcula si es de día o de noche. Los dibujos son SVG animados con CSS. Para otra ciudad, cambia `ciudad` en `config.js`.
+La hora es siempre la de mi ciudad, entres desde donde entres. La temperatura y el cielo vienen de [Open-Meteo](https://open-meteo.com), y [SunCalc](https://github.com/mourner/suncalc) calcula si es de día o de noche. Los dibujos son SVG animados con CSS. Para otra ciudad, cambia `ciudad` en `config.js`.
 
 ### Ajedrez y GitHub
 

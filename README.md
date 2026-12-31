@@ -1,6 +1,6 @@
 # Mi web
 
-Mi web personal, en [noeldelrio.pages.dev](https://noeldelrio.pages.dev): una página minimalista, en español e inglés, con la canción que estoy escuchando, la hora y el tiempo de Logroño, mis proyectos y algunas fotos.
+Mi web personal, en [noeldelrio.pages.dev](https://noeldelrio.pages.dev): una página minimalista, en español e inglés, con la canción que estoy escuchando, mis proyectos y algunas fotos.
 
 ![Noel Del Río, desarrollador full-stack](web-codigo/src/publico/compartir.png)
 

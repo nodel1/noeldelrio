@@ -191,7 +191,7 @@ if (config.direccion) {
   fs.writeFileSync(path.join(salida, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${config.direccion}/sitemap.xml\n`);
 }
 
-// El icono y la imagen para compartir.
+// El icono, la imagen para compartir y el archivo con el que Google sabe que la web es mía.
 fs.cpSync(path.join(aqui, 'src/publico'), salida, { recursive: true });
 
 // Solo se copian las fotos que salen en la web.

@@ -117,13 +117,14 @@ const partes = {
   botones: trozo('trozo-botones.html'),
   ciudad: texto(config.ciudad.nombre),
   nombre: texto(config.nombre),
+  nombreCompleto: texto(config.buscadores.nombre),
   frase: dos(config.frase),
   ahora: dos(config.ahora).replaceAll(/\*([^*]+)\*/g, '<cite>$1</cite>'),
   reto: config.ajedrez?.usuario
     ? `<a class="reto" href="https://www.chess.com/play/online/new?opponent=${encodeURIComponent(config.ajedrez.usuario)}"><svg viewBox="0 0 24 24" aria-hidden="true">${CABALLO}</svg><span>${dos(config.ajedrez.texto)}<small data-usuario="${encodeURIComponent(config.ajedrez.usuario)}">${dos({ es: 'En Chess.com', en: 'On Chess.com' })}</small></span></a>`
     : '',
   fotoPrincipal: config.fotoPrincipal
-    ? `<img class="foto" src="fotos/${texto(config.fotoPrincipal)}" width="96" height="96" alt="${texto(config.nombre)}">`
+    ? `<img class="foto" src="fotos/${texto(config.fotoPrincipal)}" width="96" height="96" alt="${texto(config.buscadores.nombre)}">`
     : '<div class="foto">[Tu foto]</div>',
   enlaces: [
     // Uno por idioma: estilos.css esconde el que no toca

@@ -46,6 +46,7 @@ const trozo = (nombre) => fs.readFileSync(path.join(aqui, 'src', nombre), 'utf8'
 const compartir = [
   `<meta name="description" content="${texto(config.buscadores.texto)}">`,
   '<meta property="og:type" content="website">',
+  `<meta property="og:site_name" content="${texto(config.nombre)}">`,
   '<meta property="og:locale" content="es_ES">',
   `<meta property="og:title" content="${texto(config.compartir.titulo)}">`,
   `<meta property="og:description" content="${texto(config.compartir.texto)}">`,
@@ -60,10 +61,19 @@ const compartir = [
   ] : []),
 ].join('\n');
 
+// El nombre del sitio que enseña Google encima del resultado. Sin esto ponía "Cloudflare".
+const sitio = {
+  '@type': 'WebSite',
+  name: config.nombre,
+  alternateName: config.buscadores.nombre,
+  ...(config.direccion && {
+    alternateName: [config.buscadores.nombre, new URL(config.direccion).hostname],
+    url: `${config.direccion}/`,
+  }),
+};
+
 // Le dice a Google que esta web y mis perfiles son de la misma persona.
-// Son datos, no código: la política de seguridad no los bloquea.
-const persona = `<script type="application/ld+json">${JSON.stringify({
-  '@context': 'https://schema.org',
+const quienSoy = {
   '@type': 'Person',
   name: config.buscadores.nombre,
   alternateName: config.nombre,
@@ -73,6 +83,11 @@ const persona = `<script type="application/ld+json">${JSON.stringify({
     ...(config.fotoPrincipal && { image: `${config.direccion}/fotos/${config.fotoPrincipal}` }),
   }),
   sameAs: [config.github, config.linkedin, config.instagram].filter(Boolean),
+};
+// Son datos, no código: la política de seguridad no los bloquea.
+const persona = `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [sitio, quienSoy],
 }).replaceAll('<', '\\u003c')}</script>`;
 
 // La foto entera solo se baja al abrirla: en la cuadrícula va una miniatura

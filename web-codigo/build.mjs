@@ -163,13 +163,14 @@ for (const pagina of ['index.html', 'creditos.html', '404.html']) {
 
 // Cabeceras para Cloudflare Pages. El navegador solo deja cargar lo de esta
 // lista: si algún día se usa otro servicio, hay que añadirlo aquí.
+// Los dos de cloudflareinsights son el contador de visitas, que añade Cloudflare al publicar.
 const permisos = [
   "default-src 'none'",
-  `script-src 'self' ${[...huellas].join(' ')}`,
+  `script-src 'self' https://static.cloudflareinsights.com ${[...huellas].join(' ')}`,
   "style-src 'self'",
   "font-src 'self'",
   "img-src 'self' https://i.scdn.co",
-  "connect-src 'self' wss://api.lanyard.rest https://api.open-meteo.com https://api.chess.com https://api.github.com",
+  "connect-src 'self' wss://api.lanyard.rest https://api.open-meteo.com https://api.chess.com https://api.github.com https://cloudflareinsights.com",
   "base-uri 'self'",
   "form-action 'none'",
   "frame-ancestors 'none'",

@@ -20,6 +20,7 @@ Lista de lo que usamos de otros, para tenerlo controlado y darles crédito en la
 | Lanyard | https://github.com/Phineas/lanyard | Canción de Spotify a través de Discord | No lo pide, pero queda bien |
 | Chess.com | https://www.chess.com | Mi puntuación de ajedrez, con su API pública | No lo pide, pero queda bien |
 | GitHub | https://docs.github.com/rest | Cuántos proyectos públicos tengo, con su API pública | No lo pide |
+| Cloudflare Web Analytics | https://developers.cloudflare.com/web-analytics/ | Contar las visitas | No lo pide |
 
 ## Inspiración, sin copiar código
 
